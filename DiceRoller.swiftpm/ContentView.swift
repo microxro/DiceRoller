@@ -125,7 +125,7 @@ struct ContentView: View {
                     tray.roll()
                 }
             } label: {
-                Label("Roll", systemImage: "dice.fill")
+                Label(tray.current == nil ? "Roll" : "Roll again", systemImage: "dice.fill")
                     .font(.title3.bold())
                     .frame(maxWidth: .infinity)
             }
