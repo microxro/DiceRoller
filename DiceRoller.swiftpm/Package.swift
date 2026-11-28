@@ -13,7 +13,7 @@ let package = Package(
             targets: ["AppModule"],
             bundleVersion: "1",
             displayVersion: "1.0",
-            accentColor: .presetColor(.orange),
+            accentColor: .presetColor(.red),
             supportedDeviceFamilies: [
                 .pad,
                 .phone

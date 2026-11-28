@@ -7,15 +7,7 @@ struct ContentView: View {
 
     var body: some View {
         ZStack {
-            LinearGradient(
-                colors: [
-                    Color(red: 0.06, green: 0.10, blue: 0.13),
-                    Color(red: 0.12, green: 0.08, blue: 0.16)
-                ],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-            .ignoresSafeArea()
+            StoneBackground()
 
             ScrollView {
                 VStack(spacing: 22) {
@@ -37,19 +29,25 @@ struct ContentView: View {
                 .frame(maxWidth: .infinity)
             }
         }
-        .foregroundStyle(Color.white)
+        .foregroundStyle(Theme.parchment)
         .preferredColorScheme(.dark)
     }
 
     // MARK: - Sections
 
     private var header: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: 6) {
+            Image(systemName: "flame.fill")
+                .font(.title2)
+                .foregroundStyle(Theme.gold)
+                .shadow(color: Theme.gold.opacity(0.6), radius: 8)
             Text("Dice Tray")
                 .font(.system(size: 34, weight: .bold, design: .serif))
+                .foregroundStyle(Theme.parchment)
+            RuneDivider(symbol: "shield.lefthalf.filled")
             Text("Tap dice to add them, then roll.")
-                .font(.subheadline)
-                .foregroundStyle(Color.white.opacity(0.6))
+                .font(.subheadline.italic())
+                .foregroundStyle(Theme.muted)
         }
     }
 
@@ -68,12 +66,12 @@ struct ContentView: View {
     private var traySection: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Your roll")
-                .font(.headline)
+                .font(.system(.headline, design: .serif))
 
             if tray.isPoolEmpty {
                 Text("No dice yet. Tap a die above to add it.")
                     .font(.subheadline)
-                    .foregroundStyle(Color.white.opacity(0.6))
+                    .foregroundStyle(Theme.muted)
             } else {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
@@ -88,10 +86,10 @@ struct ContentView: View {
                 }
                 Text("Tap a chip to take one die out.")
                     .font(.caption)
-                    .foregroundStyle(Color.white.opacity(0.5))
+                    .foregroundStyle(Theme.parchment.opacity(0.5))
             }
 
-            Divider().overlay(Color.white.opacity(0.15))
+            Divider().overlay(Theme.gold.opacity(0.3))
 
             HStack {
                 Text("Modifier")
@@ -130,7 +128,8 @@ struct ContentView: View {
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
-            .tint(.orange)
+            .tint(Theme.crimson)
+            .foregroundStyle(Theme.parchment)
             .controlSize(.large)
             .disabled(tray.isPoolEmpty)
         }
@@ -144,7 +143,7 @@ struct ContentView: View {
                 HStack {
                     Text(item.notation)
                         .font(.system(.subheadline, design: .monospaced))
-                        .foregroundStyle(Color.white.opacity(0.6))
+                        .foregroundStyle(Theme.muted)
                     Spacer()
                     Text("\(item.total)")
                         .font(.headline.monospacedDigit())
@@ -170,19 +169,21 @@ struct ResultSection: View {
             Text("Total")
                 .font(.subheadline.bold())
                 .textCase(.uppercase)
-                .foregroundStyle(Color.white.opacity(0.6))
+                .foregroundStyle(Theme.muted)
 
             Text("\(result.total)")
-                .font(.system(size: 72, weight: .heavy, design: .rounded))
+                .font(.system(size: 72, weight: .heavy, design: .serif))
                 .monospacedDigit()
+                .foregroundStyle(Theme.gold)
+                .shadow(color: Theme.gold.opacity(0.4), radius: 10)
 
             Text(result.notation)
                 .font(.system(.callout, design: .monospaced))
-                .foregroundStyle(Color.white.opacity(0.6))
+                .foregroundStyle(Theme.muted)
 
             Text("Dice \(result.diceTotal)\(modifierSuffix)")
                 .font(.footnote)
-                .foregroundStyle(Color.white.opacity(0.6))
+                .foregroundStyle(Theme.muted)
 
             LazyVGrid(columns: chipColumns, spacing: 10) {
                 ForEach(result.rolls) { roll in

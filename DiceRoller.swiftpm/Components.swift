@@ -8,7 +8,11 @@ extension View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    .fill(Color.white.opacity(0.07))
+                    .fill(Theme.cardFill)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 20, style: .continuous)
+                            .stroke(Theme.gold.opacity(0.35), lineWidth: 1)
+                    )
             )
     }
 }
@@ -68,7 +72,7 @@ struct PoolChip: View {
                 Text("\(entry.count)×\(entry.die.label)")
                     .font(.system(.body, design: .rounded).weight(.bold))
                 Image(systemName: "xmark.circle.fill")
-                    .foregroundStyle(Color.white.opacity(0.6))
+                    .foregroundStyle(Theme.muted)
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
@@ -86,7 +90,7 @@ struct DieResultChip: View {
     private var valueColor: Color {
         if roll.isNaturalTwenty { return Color.yellow }
         if roll.isNaturalOne { return Color(red: 1.0, green: 0.45, blue: 0.45) }
-        return Color.white
+        return Theme.parchment
     }
 
     private var borderColor: Color {
@@ -98,12 +102,12 @@ struct DieResultChip: View {
     var body: some View {
         VStack(spacing: 4) {
             Text("\(roll.value)")
-                .font(.system(size: 26, weight: .bold, design: .rounded))
+                .font(.system(size: 26, weight: .bold, design: .serif))
                 .monospacedDigit()
                 .foregroundStyle(valueColor)
             Text(roll.die.label)
                 .font(.caption2.bold())
-                .foregroundStyle(Color.white.opacity(0.6))
+                .foregroundStyle(Theme.muted)
         }
         .frame(minWidth: 64, minHeight: 64)
         .padding(8)
