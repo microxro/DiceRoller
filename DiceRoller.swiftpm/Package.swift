@@ -11,8 +11,8 @@ let package = Package(
         .iOSApplication(
             name: "DiceRoller",
             targets: ["AppModule"],
-            bundleVersion: "1",
             displayVersion: "1.0",
+            bundleVersion: "1",
             accentColor: .presetColor(.red),
             supportedDeviceFamilies: [
                 .pad,
